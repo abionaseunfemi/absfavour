@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">☁ Weather Details</span>
+    <div class="units">
+      <button class="btn" id="ub" aria-haspopup="true" aria-expanded="false">⚙ Units</button>
+      <div class="menu" id="um">
+        <button id="toggle" style="font-weight:600;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0"></button>
+        <h4>Temperature</h4>
+        <button data-u="t" data-v="celsius">Celsius (°C)</button>
+        <button data-u="t" data-v="fahrenheit">Fahrenheit (°F)</button>
+        <h4>Wind speed</h4>
+        <button data-u="w" data-v="kmh">km/h</button>
+        <button data-u="w" data-v="mph">mph</button>
+        <h4>Precipitation</h4>
+        <button data-u="p" data-v="mm">Millimeters (mm)</button>
+        <button data-u="p" data-v="inch">Inches (in)</button>
+      </div>
+    </div>
+  </header>
+
+  <h1>Weather Forecast for Today</h1>
+  <form id="f" role="search" autocomplete="off">
+    <div class="field">
+      <input type="search" id="q" placeholder="Look for a city/Area, e.g. Lagos" aria-label="Search for a city" required>
+      <ul class="sugg" id="sg" hidden></ul>
+    </div>
+    <button class="go" type="submit">Search</button>
+  </form>
+
+  <div id="status" class="status" hidden></div>
+
+  <div class="layout" id="app" hidden>
+    <section class="main hero" id="hero" aria-label="Current conditions"></section>
+    <section class="main stats" id="stats" aria-label="Details"></section>
+    <section class="main">
+      <h2>Daily forecast</h2>
+      <div class="days" id="days"></div>
+    </section>
+    <aside class="side" aria-label="Hourly forecast">
+      <div class="head"><h2>Hourly forecast</h2><select id="ds" aria-label="Choose a day"></select></div>
+      <ul class="hours" id="hrs"></ul>
+    </aside>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
